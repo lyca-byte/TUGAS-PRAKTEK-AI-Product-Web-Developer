@@ -33,8 +33,5 @@ belajarpas/
 - [PRD 3A - Quiz Application](docs/PRD_3A_BelajarPas_Quiz_Application.md)
 - [PRD 3B - Landing Page](docs/PRD_3B_BelajarPas_Landing_Page.md)
 
-## Development Status
-Currently under development.
-
 ## Deployment
-The website will be deployed using Vercel.
+[Click here.](https://belajarpas-phi.vercel.app/)
