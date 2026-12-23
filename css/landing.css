@@ -1,7 +1,7 @@
 
 /* ========================================
    BELAJARPAS LANDING PAGE
-   ======================================== */
+======================================== */
 
 
 /* ========================================
@@ -265,6 +265,180 @@
 
 
 /* ========================================
+   FINAL CTA SECTION
+======================================== */
+
+.final-cta-section {
+    padding: 88px 0;
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(255, 255, 255, 0.16),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            var(--color-primary),
+            var(--color-primary-dark)
+        );
+}
+
+.final-cta-content {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.final-cta-label {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 7px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-full);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.final-cta-content h2 {
+    margin-bottom: 20px;
+    color: var(--color-text-light);
+    font-size: clamp(32px, 5vw, 46px);
+    line-height: 1.25;
+    letter-spacing: -1px;
+}
+
+.final-cta-content h2 span {
+    color: var(--color-accent);
+}
+
+.final-cta-content > p {
+    max-width: 540px;
+    margin: 0 auto 32px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.final-cta-button {
+    min-width: 190px;
+    padding: 14px 28px;
+    border: 2px solid var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.final-cta-button:hover {
+    transform: translateY(-3px);
+    background: #FFD477;
+}
+
+.final-cta-note {
+    display: block;
+    margin-top: 18px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 12px;
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.footer {
+    padding-top: 64px;
+    background: #202442;
+    color: var(--color-text-light);
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 64px;
+    padding-bottom: 48px;
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: var(--color-text-light);
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.footer-brand > p {
+    max-width: 380px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-navigation {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.footer-navigation h3 {
+    margin-bottom: 6px;
+    color: var(--color-text-light);
+    font-size: 16px;
+}
+
+.footer-navigation a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-navigation a:hover {
+    color: var(--color-accent);
+}
+
+.footer-disclaimer {
+    padding: 24px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-disclaimer strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-text-light);
+    font-size: 13px;
+}
+
+.footer-disclaimer p {
+    max-width: 850px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 0;
+}
+
+.footer-bottom p {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 11px;
+}
+
+
+/* ========================================
    RESPONSIVE — TABLET
 ======================================== */
 
@@ -278,7 +452,7 @@
 
 
 /* ========================================
-   RESPONSIVE — MOBILE / TABLET
+   RESPONSIVE — TABLET / MOBILE
 ======================================== */
 
 @media (max-width: 768px) {
@@ -327,6 +501,14 @@
 
     .step-card {
         padding: 26px 22px;
+    }
+
+    .final-cta-section {
+        padding: 72px 0;
+    }
+
+    .footer-main {
+        gap: 40px;
     }
 
 }
@@ -399,6 +581,34 @@
 
     .step-content p {
         font-size: 13px;
+    }
+
+    .final-cta-section {
+        padding: 60px 0;
+    }
+
+    .final-cta-content h2 {
+        font-size: 32px;
+    }
+
+    .final-cta-content > p {
+        font-size: 14px;
+    }
+
+    .footer {
+        padding-top: 48px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding-bottom: 36px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
     }
 
 }

@@ -1,21 +1,34 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="theme-color" content="#5558C9">
+    <meta name="author" content="BelajarPas">
+    <meta name="robots" content="index, follow">
     <meta
         name="description"
-        content="Kenali gaya belajarmu melalui kuis singkat BelajarPas. Temukan cara belajar yang lebih sesuai dengan dirimu."
+        content="Kenali kecenderungan gaya belajar Visual, Auditori, atau Kinestetik melalui kuis interaktif BelajarPas. Temukan tips belajar yang sesuai dengan preferensimu."
     >
 
-    <title>BelajarPas — Kuis Gaya Belajar</title>
+    <title>BelajarPas — Kenali Gaya Belajarmu</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="BelajarPas">
+    <meta property="og:title" content="BelajarPas — Kenali Gaya Belajarmu">
+    <meta
+        property="og:description"
+        content="Kenali kecenderungan gaya belajar melalui kuis interaktif dan temukan inspirasi strategi belajar bersama BelajarPas."
+    >
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
         rel="stylesheet"
@@ -24,6 +37,9 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/landing.css">
+
+    <!-- JavaScript -->
+    <script src="js/main.js" defer></script>
 </head>
 
 <body>
@@ -37,7 +53,7 @@
                 <span>BelajarPas</span>
             </a>
 
-            <nav class="navbar-menu">
+            <nav class="navbar-menu" aria-label="Navigasi utama">
                 <a href="#beranda" class="nav-link active">Beranda</a>
                 <a href="#manfaat" class="nav-link">Manfaat</a>
                 <a href="#cara-kerja" class="nav-link">Cara Kerja</a>
@@ -289,7 +305,6 @@
 
                 <div class="steps-grid">
 
-                    <!-- Step 1 -->
                     <article class="step-card">
                         <div class="step-number">01</div>
 
@@ -304,7 +319,6 @@
                         </div>
                     </article>
 
-                    <!-- Step 2 -->
                     <article class="step-card">
                         <div class="step-number">02</div>
 
@@ -318,7 +332,6 @@
                         </div>
                     </article>
 
-                    <!-- Step 3 -->
                     <article class="step-card">
                         <div class="step-number">03</div>
 
@@ -332,7 +345,6 @@
                         </div>
                     </article>
 
-                    <!-- Step 4 -->
                     <article class="step-card">
                         <div class="step-number">04</div>
 
@@ -352,13 +364,92 @@
             </div>
         </section>
 
-        <!-- Final CTA will be implemented in Step 3.5 -->
+        <!-- Final CTA Section -->
+        <section id="mulai-kuis" class="final-cta-section">
+            <div class="container">
+
+                <div class="final-cta-content">
+
+                    <span class="final-cta-label">
+                        Saatnya Mengenal Dirimu
+                    </span>
+
+                    <h2>
+                        Siap Mengenal
+                        <span>Cara Belajarmu?</span>
+                    </h2>
+
+                    <p>
+                        Mulai langkah kecil untuk memahami preferensi
+                        belajarmu bersama BelajarPas.
+                    </p>
+
+                    <a href="quiz.html" class="btn final-cta-button">
+                        Coba Kuis Gratis
+                    </a>
+
+                    <span class="final-cta-note">
+                        8 pertanyaan singkat untuk memulai eksplorasi.
+                    </span>
+
+                </div>
+
+            </div>
+        </section>
 
     </main>
 
-    <!-- Footer will be implemented in Step 3.5 -->
+    <!-- Footer -->
     <footer class="footer">
-        <!-- Footer content will be implemented in Step 3.5 -->
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        <span class="brand-icon">B</span>
+                        <span>BelajarPas</span>
+                    </a>
+
+                    <p>
+                        Temukan dan pahami kecenderungan gaya belajarmu
+                        melalui pengalaman kuis yang sederhana.
+                    </p>
+                </div>
+
+                <div class="footer-navigation">
+                    <h3>Navigasi</h3>
+
+                    <a href="#beranda">Beranda</a>
+                    <a href="#manfaat">Manfaat</a>
+                    <a href="#cara-kerja">Cara Kerja</a>
+                    <a href="quiz.html">Mulai Kuis</a>
+                </div>
+
+            </div>
+
+            <div class="footer-disclaimer">
+                <strong>Disclaimer</strong>
+
+                <p>
+                    Hasil kuis BelajarPas merupakan refleksi awal mengenai
+                    preferensi belajar, bukan diagnosis, penilaian kemampuan,
+                    atau dasar untuk membatasi cara seseorang belajar.
+                </p>
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    &copy; <span id="current-year">2026</span> BelajarPas.
+                    All rights reserved.
+                </p>
+
+                <p>
+                    Dibuat untuk membantu mengenali preferensi belajar.
+                </p>
+            </div>
+
+        </div>
     </footer>
 
 </body>

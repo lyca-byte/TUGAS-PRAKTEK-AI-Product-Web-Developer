@@ -3,16 +3,27 @@
 Thumbs.db
 desktop.ini
 
-# Editor
+# IDE and Editors
 .vscode/
 .idea/
+
+# Temporary Files
+*.tmp
+*.bak
+*.orig
+*.log
+
+# Environment Variables
+.env
+.env.*
+!.env.example
 
 # Dependencies
 node_modules/
 
-# Environment variables
-.env
-.env.*
+# Build Output
+dist/
+build/
 
-# Logs
-*.log
+# Debug
+npm-debug.log*

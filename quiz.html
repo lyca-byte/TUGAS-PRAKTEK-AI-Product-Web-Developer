@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <!-- Character Encoding and Responsive Viewport -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Metadata -->
+    <meta name="theme-color" content="#5558C9">
+    <meta name="author" content="BelajarPas">
+    <meta name="robots" content="index, follow">
+    <meta
+        name="description"
+        content="Ikuti kuis gaya belajar BelajarPas untuk mengenali kecenderungan Visual, Auditori, atau Kinestetik dan mendapatkan inspirasi tips belajar."
+    >
+
+    <!-- Page Title -->
+    <title>Kuis Gaya Belajar — BelajarPas</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="BelajarPas">
+    <meta property="og:title" content="Kuis Gaya Belajar — BelajarPas">
+    <meta
+        property="og:description"
+        content="Jawab delapan pertanyaan singkat untuk mengenali kecenderungan gaya belajarmu bersama BelajarPas."
+    >
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/quiz.css">
+
+    <!-- JavaScript -->
+    <script src="js/questions.js" defer></script>
+    <script src="js/quiz.js" defer></script>
+</head>
+
+<body>
+
+    <!-- =====================================
+         QUIZ HEADER
+    ====================================== -->
+
+    <header class="quiz-header">
+        <div class="container quiz-header-container">
+
+            <a href="index.html" class="quiz-brand">
+                <span class="brand-icon">B</span>
+                <span>BelajarPas</span>
+            </a>
+
+            <a href="index.html" class="back-home-link">
+                Kembali ke Beranda
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- =====================================
+         MAIN QUIZ CONTENT
+    ====================================== -->
+
+    <main class="quiz-main">
+        <div class="container quiz-container">
+
+
+            <!-- =================================
+                 SCREEN 1: INTRODUCTION
+            ================================== -->
+
+            <section
+                id="intro-screen"
+                class="quiz-screen intro-screen"
+            >
+
+                <div class="quiz-card intro-card">
+
+                    <span class="badge">
+                        Kenali Preferensi Belajarmu
+                    </span>
+
+                    <h1>
+                        Temukan Cara Belajar
+                        <span class="text-primary">yang Lebih Pas!</span>
+                    </h1>
+
+                    <p class="intro-description">
+                        Setiap orang memiliki preferensi belajar yang berbeda.
+                        Yuk, jawab delapan pertanyaan singkat untuk mengenali
+                        kecenderungan gaya belajarmu.
+                    </p>
+
+                    <div class="quiz-information">
+
+                        <div class="information-item">
+                            <strong>8</strong>
+                            <span>Pertanyaan</span>
+                        </div>
+
+                        <div class="information-divider"></div>
+
+                        <div class="information-item">
+                            <strong>3</strong>
+                            <span>Kategori</span>
+                        </div>
+
+                        <div class="information-divider"></div>
+
+                        <div class="information-item">
+                            <strong>Singkat</strong>
+                            <span>Waktu pengerjaan</span>
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="start-quiz-button"
+                        class="btn btn-primary start-quiz-button"
+                    >
+                        Mulai Kuis
+                    </button>
+
+                    <p class="intro-note">
+                        Tidak ada jawaban benar atau salah.
+                        Pilih jawaban yang paling menggambarkan dirimu.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 SCREEN 2: QUIZ QUESTIONS
+            ================================== -->
+
+            <section
+                id="question-screen"
+                class="quiz-screen question-screen"
+                hidden
+            >
+
+                <div class="quiz-card question-card">
+
+                    <!-- Progress Header -->
+                    <div class="question-header">
+
+                        <div class="question-counter">
+                            Pertanyaan
+                            <strong id="current-question">1</strong>
+                            dari
+                            <strong id="total-questions">8</strong>
+                        </div>
+
+                        <span class="question-percentage" id="progress-percentage">
+                            0%
+                        </span>
+
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div
+                        class="progress-track"
+                        role="progressbar"
+                        aria-label="Progress kuis"
+                        aria-valuemin="0"
+                        aria-valuemax="8"
+                        aria-valuenow="0"
+                        id="progress-bar"
+                    >
+                        <div
+                            class="progress-fill"
+                            id="progress-fill"
+                        ></div>
+                    </div>
+
+                    <!-- Question Content -->
+                    <div class="question-content">
+
+                        <span class="question-label">
+                            Pilih satu jawaban
+                        </span>
+
+                        <h2 id="question-text">
+                            Pertanyaan akan ditampilkan di sini.
+                        </h2>
+
+                        <!-- Answer Options -->
+                        <div
+                            class="answer-options"
+                            id="answer-options"
+                        >
+                            <!-- Answer options will be generated using JavaScript -->
+                        </div>
+
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="question-actions">
+
+                        <button
+                            type="button"
+                            id="previous-question-button"
+                            class="btn btn-outline"
+                            disabled
+                        >
+                            Sebelumnya
+                        </button>
+
+                        <button
+                            type="button"
+                            id="next-question-button"
+                            class="btn btn-primary"
+                            disabled
+                        >
+                            Selanjutnya
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 SCREEN 3: USER INFORMATION FORM
+            ================================== -->
+
+            <section
+                id="form-screen"
+                class="quiz-screen form-screen"
+                hidden
+            >
+
+                <div class="quiz-card form-card">
+
+                    <span class="badge">
+                        Satu Langkah Lagi
+                    </span>
+
+                    <h2>
+                        Lengkapi
+                        <span class="text-primary">Informasimu</span>
+                    </h2>
+
+                    <p class="form-description">
+                        Isi nama dan email sebelum melihat hasil kuismu.
+                    </p>
+
+                    <form id="user-information-form" novalidate>
+
+                        <!-- Name Input -->
+                        <div class="form-group">
+
+                            <label
+                                for="user-name"
+                                class="form-label"
+                            >
+                                Nama Lengkap
+                            </label>
+
+                            <input
+                                type="text"
+                                id="user-name"
+                                name="name"
+                                class="form-input"
+                                placeholder="Masukkan nama lengkap"
+                                autocomplete="name"
+                                required
+                            >
+
+                            <small
+                                class="form-error"
+                                id="name-error"
+                            ></small>
+
+                        </div>
+
+                        <!-- Email Input -->
+                        <div class="form-group">
+
+                            <label
+                                for="user-email"
+                                class="form-label"
+                            >
+                                Email
+                            </label>
+
+                            <input
+                                type="email"
+                                id="user-email"
+                                name="email"
+                                class="form-input"
+                                placeholder="contoh@email.com"
+                                autocomplete="email"
+                                required
+                            >
+
+                            <small
+                                class="form-error"
+                                id="email-error"
+                            ></small>
+
+                        </div>
+
+                        <!-- Privacy Note -->
+                        <p class="form-privacy-note">
+                            Informasi ini hanya digunakan sementara
+                            untuk menampilkan hasil kuis dan tidak
+                            dikirim ke server.
+                        </p>
+
+                        <!-- Submit Button -->
+                        <button
+                            type="submit"
+                            id="submit-user-form"
+                            class="btn btn-primary form-submit-button"
+                        >
+                            Lihat Hasil Kuis
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 SCREEN 4: QUIZ RESULT
+            ================================== -->
+
+            <section
+                id="result-screen"
+                class="quiz-screen result-screen"
+                hidden
+            >
+
+                <div class="quiz-card result-card">
+
+                    <span class="badge">
+                        Hasil Kuis BelajarPas
+                    </span>
+
+                    <p class="result-greeting">
+                        Selamat datang,
+                        <strong id="result-user-name">Pengguna</strong>!
+                    </p>
+
+                    <h1>
+                        Gaya Belajar
+                        <span class="text-primary" id="result-category">
+                            Visual
+                        </span>
+                    </h1>
+
+                    <p
+                        class="result-description"
+                        id="result-description"
+                    >
+                        Deskripsi gaya belajar akan ditampilkan di sini.
+                    </p>
+
+                    <!-- Score Summary -->
+                    <div class="score-section">
+
+                        <h2>Ringkasan Skor</h2>
+
+                        <div class="score-item">
+
+                            <div class="score-label">
+                                <span>Visual</span>
+                                <strong id="visual-score">0</strong>
+                            </div>
+
+                            <div class="score-track">
+                                <div
+                                    class="score-fill visual-score-fill"
+                                    id="visual-score-bar"
+                                ></div>
+                            </div>
+
+                        </div>
+
+                        <div class="score-item">
+
+                            <div class="score-label">
+                                <span>Auditori</span>
+                                <strong id="auditory-score">0</strong>
+                            </div>
+
+                            <div class="score-track">
+                                <div
+                                    class="score-fill auditory-score-fill"
+                                    id="auditory-score-bar"
+                                ></div>
+                            </div>
+
+                        </div>
+
+                        <div class="score-item">
+
+                            <div class="score-label">
+                                <span>Kinestetik</span>
+                                <strong id="kinesthetic-score">0</strong>
+                            </div>
+
+                            <div class="score-track">
+                                <div
+                                    class="score-fill kinesthetic-score-fill"
+                                    id="kinesthetic-score-bar"
+                                ></div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Learning Tips -->
+                    <div class="learning-tips">
+
+                        <h2>Tips Belajar untukmu</h2>
+
+                        <ul id="learning-tips-list">
+                            <!-- Learning tips will be generated using JavaScript -->
+                        </ul>
+
+                    </div>
+
+                    <!-- Result Disclaimer -->
+                    <p class="result-disclaimer">
+                        Hasil kuis ini merupakan refleksi awal mengenai
+                        preferensi belajar, bukan diagnosis atau penilaian
+                        kemampuan yang mutlak.
+                    </p>
+
+                    <!-- Result Actions -->
+                    <div class="result-actions">
+
+                        <button
+                            type="button"
+                            id="retake-quiz-button"
+                            class="btn btn-primary"
+                        >
+                            Ulangi Kuis
+                        </button>
+
+                        <a
+                            href="index.html"
+                            class="btn btn-outline"
+                        >
+                            Kembali ke Beranda
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="quiz-footer">
+
+        <div class="container">
+
+            <p>
+                &copy; <span id="quiz-current-year">2026</span>
+                BelajarPas. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
